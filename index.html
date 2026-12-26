@@ -339,7 +339,7 @@ window.onerror = function (msg, src, line, col) {
     <div class="msg" id="xmsg" role="status"></div>
   </section>
   <div class="zb"><span>Ukuran tampilan</span><button id="zMin" type="button" aria-label="Perkecil">A-</button><button id="zReset" type="button" aria-label="Normal">A</button><button id="zPlus" type="button" aria-label="Perbesar">A+</button></div>
-  <footer class="kaki"><b>IGD RSUD Karsa Husada Batu</b><span>Cepat · Tepat · Peduli</span><span>Copyright © 2027 | Developed by Tim IGD | Powered by RSUD Karsa Husada Batu</span><small>IGDConnect versi 1.0 · 26-12-2026 U</small></footer>
+  <footer class="kaki"><b>IGD RSUD Karsa Husada Batu</b><span>Cepat · Tepat · Peduli</span><span>Copyright © 2027 | Developed by Tim IGD | Powered by RSUD Karsa Husada Batu</span><small>IGDConnect versi 1.0 · 26-12-2026 V</small></footer>
 </main>
 <div id="bView" class="modal hide"><div>
   <b id="bvJudul" style="font-size:16px;overflow-wrap:anywhere"></b>
@@ -868,7 +868,7 @@ function muat(){
     .boot(TOKEN);
 }
 function peran(){
-  document.body.classList.toggle('tamu', !TOKEN); $('lBtn').classList.remove('tampil');
+  document.body.classList.toggle('tamu', !TOKEN); $('pin').value = TOKEN; $('lBtn').classList.remove('tampil');
   $('struk').classList.add('hide'); document.body.classList.toggle('admin', !!TOKEN && JSON.parse($('lPin').dataset.profil).jabatan.toUpperCase() === 'ADMIN');
   $('sapa').classList.toggle('hide', !TOKEN); const P = TOKEN ? JSON.parse($('lPin').dataset.profil) : { lengkap: '', jabatan: '' };
   $('kpNama').textContent = P.lengkap; $('sJab').textContent = P.jabatan; $('sIn').textContent = P.lengkap.charAt(0).toUpperCase();
