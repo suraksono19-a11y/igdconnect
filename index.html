@@ -334,7 +334,7 @@ window.onerror = function (msg, src, line, col) {
     <div class="msg" id="xmsg" role="status"></div>
   </section>
   <div class="zb"><span>Ukuran tampilan</span><button id="zMin" type="button" aria-label="Perkecil">A-</button><button id="zReset" type="button" aria-label="Normal">A</button><button id="zPlus" type="button" aria-label="Perbesar">A+</button></div>
-  <footer class="kaki"><b>IGD RSUD Karsa Husada Batu</b><span>Cepat · Tepat · Peduli</span><span>Copyright © 2027 | Developed by Tim IGD | Powered by RSUD Karsa Husada Batu</span><small>IGDConnect versi 1.0 · 26-12-2026 S</small></footer>
+  <footer class="kaki"><b>IGD RSUD Karsa Husada Batu</b><span>Cepat · Tepat · Peduli</span><span>Copyright © 2027 | Developed by Tim IGD | Powered by RSUD Karsa Husada Batu</span><small>IGDConnect versi 1.0 · 26-12-2026 T</small></footer>
 </main>
 <div id="bView" class="modal hide"><div>
   <b id="bvJudul" style="font-size:16px;overflow-wrap:anywhere"></b>
@@ -906,6 +906,27 @@ function cekDiam(){
 document.addEventListener('visibilitychange', () => { if (!document.hidden) cekDiam(); });
 setInterval(cekDiam, 5000);
 const tunggu = on => { $('lMasuk').disabled = on; $('lMasuk').innerHTML = on ? '<span class="putar"></span> Masuk…' : 'Masuk'; };
+// saran uraian dari transaksi yang pernah dicatat, paling sering di atas
+let HARGA = {};
+const seragam = t => String(t).replace(/\s+/g, ' ').trim().toLowerCase().replace(/koprasi/g, 'koperasi');
+function muatSaran(){
+  const j = jenis;
+  if (!TOKEN || j === 'Iuran') return;
+  google.script.run.withSuccessHandler(rows => {
+    if (j !== jenis) return;
+    const m = new Map();   // baris sudah urut dari yang terbaru
+    rows.forEach(x => {
+      const k = seragam(x.uraian); if (!k) return;
+      const a = m.get(k) || { n: 0, jumlah: x.jumlah, nama: k.charAt(0).toUpperCase() + k.slice(1) };
+      a.n++; m.set(k, a);
+    });
+    HARGA = {}; m.forEach((a, k) => HARGA[k] = a.jumlah);
+    $('saran').innerHTML = [...m.values()].sort((a, b) => b.n - a.n).slice(0, 25).map(a => `<option value="${esc(a.nama)}">`).join('');
+  }).listTx(j, TOKEN);
+}
+$('uraian').addEventListener('focus', muatSaran);
+// isi jumlah terakhir hanya bila kolom jumlah masih kosong
+$('uraian').addEventListener('change', () => { const n = HARGA[seragam($('uraian').value)]; if (n && !$('jml').value) { $('jml').value = n; $('jml').dispatchEvent(new Event('input', { bubbles: true })); } });
 peran();
 </script>
 </body>
