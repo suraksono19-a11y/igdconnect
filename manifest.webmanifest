@@ -1,6 +1,6 @@
 {
- "name": "IGDConnect - Kas IGD",
- "short_name": "IGDConnect",
+ "name": "IGDduit",
+ "short_name": "IGDduit",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
